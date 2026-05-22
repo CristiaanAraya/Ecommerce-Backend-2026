@@ -1,0 +1,131 @@
+## Ignorar carpetas de build y compilación
+bin/
+obj/
+.vs/
+.vscode/
+
+## Archivos compilados
+*.dll
+*.exe
+*.pdb
+*.cache
+*.so
+*.dylib
+
+## Visual Studio
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.sln.DotSettings
+*.sln.DotSettings.user
+.vs/
+
+## Rider
+.idea/
+*.sln.iml
+
+## ReSharper
+_ReSharper.*/
+*.resharper.user
+*.resharper
+
+## Resharper is a .NET coding add-in
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+## Archivos de base de datos
+*.mdf
+*.ldf
+*.ndf
+*.db
+*.sqlite
+*.sqlite3
+
+## LocalDB
+*.ndf
+
+## NuGet
+.nuget/
+packages/
+!packages/build/
+*.nupkg
+*.snupkg
+.nuget/NuGet.Config
+.nuget/NuGet.exe
+.nuget/packages/
+.nuget/project.assets.json
+.nuget/project.lock.json
+
+## Entity Framework Migrations
+[Mm]igrations/*.sql
+
+## Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+## OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+## Archivos temporales
+temp/
+tmp/
+*.tmp
+
+## Configuración local
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Local.json
+
+## IDE Temporary files
+*.~
+*~
+.#*
+
+## Environment variables
+.env
+.env.local
+.env.*.local
+
+## Runtime data
+pids/
+*.pid
+*.seed
+
+## Coverage
+coverage/
+*.coverage
+OpenCover/
+
+## Node (si hay frontend)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+## Archivos personales
+.mypy_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+
+## Visual Studio Code
+.vscode/
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
+
+## Rider
+.idea/
+*.sln.iml
+
+## Local environment
+.env
+.env.local

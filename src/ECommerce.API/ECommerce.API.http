@@ -1,0 +1,208 @@
+@ECommerce.API_HostAddress = http://localhost:5000
+
+### ==========================================
+### VALUE OBJECTS TEST - Ejemplos
+### ==========================================
+
+### GET - Ver ejemplos de datos válidos
+GET {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/examples
+Accept: application/json
+
+### ==========================================
+### MONEY - Operaciones con dinero
+### ==========================================
+
+### POST - Crear Money válido
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/money/create
+Content-Type: application/json
+
+{
+  "amount": 99.99,
+  "currency": "USD"
+}
+
+### POST - Money con monto negativo (ERROR)
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/money/create
+Content-Type: application/json
+
+{
+  "amount": -50,
+  "currency": "USD"
+}
+
+### POST - Money con moneda vacía (ERROR)
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/money/create
+Content-Type: application/json
+
+{
+  "amount": 100,
+  "currency": ""
+}
+
+### POST - Sumar dinero válido
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/money/add
+Content-Type: application/json
+
+{
+  "amount1": 50.00,
+  "currency1": "USD",
+  "amount2": 30.00,
+  "currency2": "USD"
+}
+
+### POST - Sumar monedas diferentes (ERROR)
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/money/add
+Content-Type: application/json
+
+{
+  "amount1": 50.00,
+  "currency1": "USD",
+  "amount2": 30.00,
+  "currency2": "EUR"
+}
+
+### ==========================================
+### EMAIL - Validación
+### ==========================================
+
+### POST - Email válido
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/email/validate
+Content-Type: application/json
+
+{
+  "email": "usuario@example.com"
+}
+
+### POST - Email vacío (ERROR)
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/email/validate
+Content-Type: application/json
+
+{
+  "email": ""
+}
+
+### POST - Email formato inválido (ERROR)
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/email/validate
+Content-Type: application/json
+
+{
+  "email": "usuario.sindominio"
+}
+
+### ==========================================
+### SKU - Código de producto
+### ==========================================
+
+### POST - SKU válido
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/sku/validate
+Content-Type: application/json
+
+{
+  "sku": "PROD-001"
+}
+
+### POST - SKU muy corto (ERROR)
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/sku/validate
+Content-Type: application/json
+
+{
+  "sku": "AB"
+}
+
+### POST - SKU con caracteres inválidos (ERROR)
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/sku/validate
+Content-Type: application/json
+
+{
+  "sku": "PROD@#001"
+}
+
+### ==========================================
+### PERSON NAME - Nombre completo
+### ==========================================
+
+### POST - Nombre válido
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/person-name/create
+Content-Type: application/json
+
+{
+  "firstName": "Juan",
+  "lastName": "Pérez"
+}
+
+### POST - Nombre vacío (ERROR)
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/person-name/create
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "Pérez"
+}
+
+### ==========================================
+### QUANTITY - Cantidad de productos
+### ==========================================
+
+### POST - Cantidad válida
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/quantity/create
+Content-Type: application/json
+
+{
+  "value": 10
+}
+
+### POST - Cantidad negativa (ERROR)
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/quantity/create
+Content-Type: application/json
+
+{
+  "value": 0
+}
+
+### POST - Cantidad excesiva (ERROR)
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/quantity/create
+Content-Type: application/json
+
+{
+  "value": 15000
+}
+
+### ==========================================
+### PRODUCT DESCRIPTION - Descripción del producto
+### ==========================================
+
+### POST - Descripción válida
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/product-description/validate
+Content-Type: application/json
+
+{
+  "description": "Este es un producto de excelente calidad con características innovadoras"
+}
+
+### POST - Descripción muy corta (ERROR)
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/product-description/validate
+Content-Type: application/json
+
+{
+  "description": "Corta"
+}
+
+### ==========================================
+### CATEGORY NAME - Nombre de categoría
+### ==========================================
+
+### POST - Nombre de categoría válido
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/category-name/validate
+Content-Type: application/json
+
+{
+  "name": "Electrónica"
+}
+
+### POST - Nombre de categoría muy corto (ERROR)
+POST {{ECommerce.API_HostAddress}}/api/ValueObjectsTest/category-name/validate
+Content-Type: application/json
+
+{
+  "name": "TV"
+}
